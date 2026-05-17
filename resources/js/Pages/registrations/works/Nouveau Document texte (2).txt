@@ -1,0 +1,142 @@
+Voici l’ordre pro que je te conseille, étape par étape.
+
+Étape 1
+Mettre en place le workflow de validation des inscriptions.
+On commence par ça parce que c’est la base métier.
+
+À ajouter :
+
+nouveaux statuts d’inscription :
+submitted
+under_review
+needs_correction
+validated
+rejected
+Objectif :
+
+quand le candidat envoie son dossier, il n’est pas validé directement
+un agent doit le traiter
+Étape 2
+Créer l’espace admin Inscriptions.
+
+Dans la sidebar admin :
+
+Dashboard
+Campagnes
+Inscriptions
+Dans Inscriptions :
+
+liste des dossiers
+filtre par campagne
+filtre par statut
+accès à la fiche d’une inscription
+Étape 3
+Créer la fiche détail d’une inscription.
+
+Cette page doit afficher :
+
+infos du candidat
+campagne liée
+réponses envoyées
+documents uploadés
+statut actuel
+actions admin :
+Mettre en revue
+Demander correction
+Valider
+Rejeter
+Étape 4
+Gérer les remarques de correction.
+
+Au lieu de dire juste “erreur”, l’agent doit pouvoir écrire :
+
+commentaire global
+remarques par champ si besoin
+Exemples :
+
+“Le diplôme est illisible”
+“Le numéro CIN est incorrect”
+“Merci d’ajouter le relevé de notes”
+Étape 5
+Ajouter les notifications.
+
+Quand l’agent change le statut :
+
+notification sur la plateforme
+email au candidat
+Exemples :
+
+inscription reçue
+dossier en correction
+dossier validé
+dossier rejeté
+Étape 6
+Distinguer les champs selon qui les remplit.
+
+Chaque champ peut être :
+
+rempli par le candidat
+rempli par l’agent
+généré automatiquement par le système
+Exemples :
+
+nom, prenom -> candidat
+observation_admin -> agent
+matricule -> système
+Étape 7
+Ajouter les champs admin.
+
+Certains champs ne doivent pas apparaître au candidat.
+Ils doivent être visibles uniquement dans l’admin.
+
+Exemples :
+
+matricule
+remarque agent
+décision finale
+centre d’affectation
+Étape 8
+Générer automatiquement le matricule.
+
+Bonne pratique :
+
+le matricule est généré seulement quand l’inscription est validée
+génération backend uniquement
+pas dans le front
+pas “à la main”
+Exemple :
+
+dernier matricule = 162335
+nouveau validé = 162336
+Étape 9
+Lier un agent responsable à une campagne.
+
+Comme ça :
+
+chaque campagne a son responsable
+l’agent voit ses dossiers
+les notifications vont à la bonne personne
+Ordre d’implémentation recommandé
+
+statuts d’inscription
+menu admin Inscriptions
+liste des inscriptions
+page détail inscription
+boutons validation / correction / rejet
+notifications
+champs agent / système
+génération automatique du matricule
+Le meilleur point de départ
+On commence par l’étape 1 + étape 2 :
+
+améliorer la table registration_submissions
+ajouter la page admin Inscriptions
+C’est la base qui débloque tout le reste.
+
+Si tu veux, je peux maintenant passer directement à l’étape 1 en code :
+
+migration
+modèles
+routes
+contrôleur
+sidebar admin.

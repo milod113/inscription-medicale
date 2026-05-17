@@ -1,0 +1,238 @@
+Voici une méthode pro et scalable pour gérer ça dans ton projet.
+
+Objectif
+Après soumission d’une inscription :
+
+le candidat envoie son dossier
+l’agent responsable contrôle
+certains champs sont validés
+certains champs sont complétés par l’agent
+certains champs sont générés automatiquement
+le candidat reçoit le statut sur la plateforme + par email
+Architecture recommandée
+
+Séparer soumission et validation
+registration_submissions
+status: submitted, under_review, needs_correction, validated, rejected
+reviewed_by
+reviewed_at
+decision_note
+L’inscription ne doit pas être “acceptée” directement après submit.
+Dès soumission: statut = submitted.
+Distinguer les types de champs
+Pour chaque form_field, ajouter un mode :
+filled_by = applicant
+filled_by = agent
+filled_by = system
+Exemples :
+
+nom, prenom, date_naissance -> applicant
+observation_admin, decision_finale -> agent
+matricule -> system
+Tu peux aussi ajouter :
+
+editable_by_agent : true/false
+visible_to_applicant : true/false
+required_at_submission : true/false
+required_at_review : true/false
+Ça te donne une gestion très propre.
+
+Ajouter une vraie étape de review admin
+Dans l’admin sidebar, ajouter :
+Campagnes
+Inscriptions
+A valider
+Validees
+Corrections demandees
+Sur la page détail d’une inscription :
+
+voir toutes les réponses du candidat
+voir les documents
+compléter les champs agent
+générer les champs système
+laisser un commentaire
+cliquer :
+Demander correction
+Valider
+Rejeter
+Workflow métier recommandé
+
+Candidat soumet
+statut = submitted
+notification interne à l’agent responsable
+email à l’agent
+message plateforme au candidat : “Votre inscription a été reçue”
+Agent ouvre le dossier
+statut = under_review
+Agent contrôle les données
+Cas possibles :
+tout est bon -> validated
+il manque des infos ou il y a erreur -> needs_correction
+dossier refusé -> rejected
+Notification candidat
+Toujours 2 canaux :
+notification in-app
+email
+Exemples :
+
+validated : “Votre inscription a été validée”
+needs_correction : “Votre inscription nécessite des corrections”
+rejected : “Votre inscription a été rejetée”
+Gestion des erreurs / corrections
+Très important : ne pas envoyer juste “erreur”.
+Il faut un système de remarques ciblées.
+
+Ajouter une table par exemple :
+
+submission_reviews
+submission_id
+agent_id
+status
+global_comment
+Et une table fine :
+
+submission_field_reviews
+submission_id
+form_field_id
+status: ok, missing, incorrect, completed_by_agent
+comment
+Comme ça, l’agent peut dire :
+
+CIN illisible
+Date de naissance incorrecte
+Diplôme manquant
+Le candidat voit exactement quoi corriger.
+
+Champs remplis par agent
+Certains champs ne doivent pas être saisis par le candidat.
+Exemples :
+
+observation_admin
+centre_affectation
+decision
+rang_final
+Ces champs :
+
+invisibles côté candidat
+éditables seulement côté agent
+historisés
+Champs générés automatiquement
+Pour le matricule, la méthode pro n’est pas de “regarder le dernier et faire +1” dans le front.
+Ça doit être fait côté backend, de manière transactionnelle.
+
+Méthode recommandée :
+
+table dédiée sequences ou colonne compteur par campagne/année
+génération au moment de la validation finale
+verrouillage transactionnel pour éviter doublons
+Exemple logique :
+
+dernière valeur = 162335
+nouvelle validation -> 162336
+Important :
+
+ne génère pas le matricule à la soumission
+génère-le à validated
+sinon tu auras des trous inutiles si le dossier est rejeté
+Responsable par campagne
+Chaque campagne devrait avoir un ou plusieurs agents responsables.
+
+Ajouter par exemple :
+
+registration_campaigns.responsible_user_id
+ou mieux
+table pivot campaign_user_reviewers
+Avantage :
+
+chaque agent ne voit que ses campagnes
+notifications envoyées au bon responsable
+Notifications
+Créer un vrai module :
+
+notifications in-app Laravel
+emails Laravel Mail
+Événements utiles :
+
+SubmissionCreated
+SubmissionNeedsCorrection
+SubmissionValidated
+SubmissionRejected
+Déclencheurs :
+
+à la soumission -> agent notifié
+à la décision agent -> candidat notifié
+Historique / audit
+Très important en admin :
+
+qui a changé quoi
+quand
+ancienne valeur / nouvelle valeur
+Minimum :
+
+reviewed_by
+reviewed_at
+commentaire
+historique des changements sur champs agent/système
+UI admin recommandée
+Dans la sidebar admin :
+
+Dashboard
+Campagnes
+Inscriptions
+A corriger
+Validees
+Dans Inscriptions :
+
+filtres par campagne
+filtres par statut
+recherche par nom / email / matricule
+badge statut
+accès rapide au détail
+Dans la fiche inscription :
+
+infos candidat
+réponses formulaire
+documents
+remarques agent
+champs agent
+champ matricule auto
+actions de décision
+Règle métier conseillée
+
+applicant remplit son dossier
+agent contrôle et complète les champs administratifs
+system attribue les identifiants sensibles comme matricule
+aucune décision importante ne doit dépendre du front
+toutes les transitions de statut doivent passer par le backend
+Implémentation concrète que je te conseille
+Phase 1
+
+ajouter statuts avancés
+ajouter page admin Inscriptions
+ajouter détail inscription
+ajouter validation / correction / rejet
+notifications plateforme + email
+Phase 2
+
+ajouter filled_by sur les champs
+gérer champs agent
+masquer certains champs au candidat
+Phase 3
+
+générer automatiquement le matricule à validation
+historique de review
+affectation agent par campagne
+Ma recommandation finale :
+
+oui, il faut un workflow de review formel
+oui, il faut distinguer champ candidat / agent / système
+oui, le matricule doit être généré au backend au moment de la validation
+oui, il faut notification in-app + email
+oui, il faut une page admin dédiée aux inscriptions, pas seulement aux campagnes
+Si tu veux, je peux maintenant te faire directement la conception technique exacte pour Laravel :
+
+les tables/migrations à ajouter
+les statuts à utiliser
+les routes/controllers
+l’UI admin sidebar + page Inscriptions
+le flux complet candidat → agent → validation.

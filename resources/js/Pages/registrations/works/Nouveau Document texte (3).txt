@@ -1,0 +1,86 @@
+
+La suite est en place : tu as maintenant une vraie fiche admin pour chaque inscription, avec actions de workflow.
+
+Ajouts faits :
+
+page détail dossier : admin/submissions/show.tsx (line 1)
+actions backend :
+show
+update
+dans AdminSubmissionController.php (line 1)
+routes admin :
+GET /admin/submissions/{submission}
+PUT /admin/submissions/{submission}
+dans routes/web.php (line 1)
+bouton Voir dossier ajouté dans la liste : admin/submissions/index.tsx (line 1)
+Ce que tu peux faire maintenant :
+
+ouvrir /admin/submissions
+cliquer sur un dossier
+consulter :
+candidat
+campagne
+dates
+réponses du formulaire
+changer le statut :
+Soumise
+En revue
+Correction demandee
+Validee
+Rejetee
+Vérifié :
+
+php artisan route:list passe
+npm run build passe
+php artisan test passe
+La prochaine vraie étape métier, et la plus importante maintenant, c’est :
+
+ajouter un commentaire de revue
+ajouter des remarques par champ
+notifier le candidat après changement de statut
+Si tu veux, je continue directement avec cette étape.
+
+4 files changed
++371
+-1
+Undo
+
+Review
+
+app/Http/Controllers/Admin/AdminSubmissionController.php
+routes/web.php
+resources/js/Pages/admin/submissions/index.tsx
+resources/js/Pages/admin/submissions/show.tsx
+
+
+
+
+1:34 PM
+oui go
+1:34 PM
+
+
+Je poursuis avec la partie la plus utile pour le workflow réel : commentaire de revue, remarques ciblées par champ, puis déclenchement des notifications candidat après changement de statut.
+
+
+Ran 5 commands
+Je vais poser une version solide mais minimale : commentaire global de revue, remarques par champ, et notification Laravel au candidat quand le statut change.
+
+
+Created 3 files
+Worked for 52s
+Je mets à jour les modèles pour supporter les commentaires de revue et les remarques par champ.
+
+Edited 1 file
+You've hit your usage limit. To get more access now, send a request to your admin or try again at 4:40 PM.
+4 files changed
++100
+-0
+Undo
+
+Review
+
+database/migrations/2026_05_12_140000_add_review_notes_to_registration_submissions_table.php
+database/migrations/2026_05_12_140100_create_submission_field_reviews_table.php
+database/migrations/2026_05_12_140200_create_notifications_table.php
+app/Models/RegistrationSubmission.php
