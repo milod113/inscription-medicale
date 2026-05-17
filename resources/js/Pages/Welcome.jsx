@@ -41,10 +41,10 @@ function CampaignCard({ campaign }) {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(34,211,238,0.14),_transparent_32%),radial-gradient(circle_at_bottom_left,_rgba(16,185,129,0.1),_transparent_28%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
             <div className="relative">
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                         <StatusBadge isOpen={campaign.is_open} />
-                        <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white">
+                        <h3 className="mt-4 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             {campaign.title}
                         </h3>
                         <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300/80">
@@ -87,10 +87,10 @@ function CampaignCard({ campaign }) {
                     </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
                         href={route('registrations.show', campaign.slug)}
-                        className={`inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-all duration-200 ${
+                        className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-all duration-200 sm:w-auto ${
                             campaign.is_open
                                 ? 'bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 text-white hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400'
                                 : 'border border-white/10 bg-white/8 text-slate-100 hover:bg-white/12'
@@ -100,7 +100,7 @@ function CampaignCard({ campaign }) {
                         <ArrowRight className="h-4 w-4" />
                     </Link>
 
-                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-400">
+                    <span className="w-full rounded-full border border-white/10 bg-white/5 px-3 py-2 text-center text-xs text-slate-400 sm:w-auto">
                         /{campaign.slug}
                     </span>
                 </div>
@@ -125,7 +125,7 @@ export default function Welcome({ auth, campaigns = [] }) {
                 <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                     <header className="rounded-[2rem] border border-white/10 bg-white/8 px-5 py-5 shadow-[0_25px_80px_rgba(2,6,23,0.25)] backdrop-blur-xl sm:px-8">
                         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-3 sm:gap-4">
                                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2 shadow-lg shadow-cyan-950/25">
                                     <img
                                         src="/Logo%20CHU.jpg"
@@ -135,17 +135,17 @@ export default function Welcome({ auth, campaigns = [] }) {
                                 </div>
                                 <div>
                                     <p className="text-xs uppercase tracking-[0.35em] text-cyan-100/70">CHU</p>
-                                    <p className="text-lg font-semibold tracking-tight text-white">
+                                    <p className="text-base font-semibold tracking-tight text-white sm:text-lg">
                                         Plateforme Concours Medical
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex flex-wrap gap-3">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 {auth.user ? (
                                     <Link
                                         href={route('dashboard')}
-                                        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400"
+                                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400 sm:w-auto"
                                     >
                                         <LayoutDashboard className="h-4 w-4" />
                                         Tableau de bord
@@ -154,13 +154,13 @@ export default function Welcome({ auth, campaigns = [] }) {
                                     <>
                                         <Link
                                             href={route('login')}
-                                            className="rounded-2xl border border-white/10 bg-white/8 px-5 py-3 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/12"
+                                            className="w-full rounded-2xl border border-white/10 bg-white/8 px-5 py-3 text-center text-sm font-semibold text-slate-100 transition-colors hover:bg-white/12 sm:w-auto"
                                         >
                                             Connexion
                                         </Link>
                                         <Link
                                             href={route('register')}
-                                            className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400"
+                                            className="w-full rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400 sm:w-auto"
                                         >
                                             Creer un compte
                                         </Link>
@@ -178,7 +178,7 @@ export default function Welcome({ auth, campaigns = [] }) {
                                     Nouvelle experience d'inscription
                                 </div>
 
-                                <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
+                                <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
                                     Une page d'accueil plus claire pour les concours et candidatures du CHU.
                                 </h1>
 
@@ -188,11 +188,11 @@ export default function Welcome({ auth, campaigns = [] }) {
                                     interface institutionnelle moderne.
                                 </p>
 
-                                <div className="mt-8 flex flex-wrap gap-3">
+                                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     {openCampaigns.length > 0 ? (
                                         <a
                                             href="#campagnes"
-                                            className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-transform duration-200 hover:-translate-y-0.5"
+                                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
                                         >
                                             Voir les campagnes
                                             <ArrowRight className="h-4 w-4" />
@@ -202,7 +202,7 @@ export default function Welcome({ auth, campaigns = [] }) {
                                     {!auth.user && (
                                         <Link
                                             href={route('register')}
-                                            className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/8 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/12"
+                                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/8 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/12 sm:w-auto"
                                         >
                                             Demarrer mon inscription
                                         </Link>

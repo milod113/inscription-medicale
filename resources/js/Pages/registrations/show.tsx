@@ -279,7 +279,9 @@ export default function RegistrationShow({
                                         onChange={(e) => setData(field.key, e.target.value)}
                                         className="h-4 w-4 border-slate-300 text-cyan-700 focus:ring-cyan-700"
                                     />
-                                    <span className="text-sm font-medium text-slate-700">{option}</span>
+                                    <span className="min-w-0 text-sm font-medium text-slate-700 dark:text-slate-100">
+                                        {option}
+                                    </span>
                                 </label>
                             );
                         })}
@@ -311,7 +313,9 @@ export default function RegistrationShow({
                                         }
                                         className="h-4 w-4 rounded border-slate-300 text-cyan-700 focus:ring-cyan-700"
                                     />
-                                    <span className="text-sm font-medium text-slate-700">{option}</span>
+                                    <span className="min-w-0 text-sm font-medium text-slate-700 dark:text-slate-100">
+                                        {option}
+                                    </span>
                                 </label>
                             );
                         })}
@@ -362,16 +366,16 @@ export default function RegistrationShow({
                                 </div>
                             </div>
 
-                            <div className="flex flex-wrap gap-3">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                 <Link
                                     href={route('home')}
-                                    className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/12"
+                                    className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-white/10 dark:bg-white/8 dark:text-slate-100 dark:hover:bg-white/12 sm:w-auto"
                                 >
                                     Retour a l'accueil
                                 </Link>
                                 <Link
                                     href={route('dashboard')}
-                                    className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400"
+                                    className="w-full rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-5 py-3 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400 sm:w-auto"
                                 >
                                     Tableau de bord
                                 </Link>
@@ -411,7 +415,7 @@ export default function RegistrationShow({
                         </div>
 
                         <div className="rounded-[2rem] border border-slate-200/70 bg-white/88 p-6 shadow-[0_25px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-white/10 dark:shadow-[0_25px_80px_rgba(2,6,23,0.22)]">
-                            <div className="flex items-center justify-between text-sm text-slate-600 dark:text-slate-200">
+                            <div className="flex items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-200">
                                 <span>Avancement global</span>
                                 <span className="font-semibold text-slate-950 dark:text-white">{overallCompletion}%</span>
                             </div>
@@ -539,7 +543,7 @@ export default function RegistrationShow({
                                             )}
                                         </div>
 
-                                        <div className="min-w-[240px] rounded-[1.5rem] border border-cyan-100 bg-cyan-50 p-4">
+                                        <div className="w-full rounded-[1.5rem] border border-cyan-100 bg-cyan-50 p-4 lg:w-auto lg:min-w-[240px]">
                                             <div className="flex items-center justify-between text-sm text-cyan-900">
                                                 <span className="font-medium">Champs requis</span>
                                                 <span className="font-semibold">
@@ -563,7 +567,7 @@ export default function RegistrationShow({
                                                 key={field.id}
                                                 className={field.type === 'textarea' || field.type === 'file' ? 'md:col-span-2' : ''}
                                             >
-                                                <div className="mb-2 flex items-center gap-2">
+                                                <div className="mb-2 flex flex-wrap items-center gap-2">
                                                     <label className="block text-sm font-semibold text-slate-900 dark:text-white">
                                                         {field.label}
                                                     </label>
@@ -608,7 +612,7 @@ export default function RegistrationShow({
                                         type="button"
                                         onClick={prevStep}
                                         disabled={currentStep === 0}
-                                        className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition ${
+                                        className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition sm:w-auto ${
                                             currentStep === 0
                                                 ? 'cursor-not-allowed border border-slate-200 text-slate-300'
                                                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/80'
@@ -617,7 +621,7 @@ export default function RegistrationShow({
                                         Precedent
                                     </button>
 
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
                                         <span className="hidden text-sm text-slate-500 dark:text-slate-300 sm:inline">
                                             Etape {currentStep + 1} sur {totalSteps}
                                         </span>
@@ -626,7 +630,7 @@ export default function RegistrationShow({
                                             type="button"
                                             onClick={saveDraft}
                                             disabled={processing || !canEdit}
-                                            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/80"
+                                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/80 sm:w-auto"
                                         >
                                             Enregistrer brouillon
                                         </button>
@@ -635,7 +639,7 @@ export default function RegistrationShow({
                                             <button
                                                 type="submit"
                                                 disabled={processing || !canEdit}
-                                                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-900/20 transition hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                                                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-900/20 transition hover:-translate-y-0.5 hover:from-cyan-500 hover:via-sky-500 hover:to-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
                                             >
                                                 {processing ? "Envoi de l'inscription..." : "Envoyer l'inscription"}
                                             </button>
@@ -643,7 +647,7 @@ export default function RegistrationShow({
                                             <button
                                                 type="button"
                                                 onClick={nextStep}
-                                                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-950/15 transition hover:-translate-y-0.5 hover:bg-cyan-700"
+                                                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-950/15 transition hover:-translate-y-0.5 hover:bg-cyan-700 sm:w-auto"
                                             >
                                                 Suivant
                                             </button>
